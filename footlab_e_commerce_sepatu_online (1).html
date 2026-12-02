@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOOTLAB | Step Up Your Style — Toko Sepatu Online Modern & Sporty</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neon: {
+              DEFAULT: '#B6FF00',
+              hover: '#A3E600',
+              soft: '#F4FFE0',
+              dark: '#141A05'
+            },
+            obsidian: {
+              950: '#09090B',
+              900: '#121215',
+              800: '#1E1E24',
+              700: '#2E2E36'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #09090B;
+    }
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .neon-glow {
+      box-shadow: 0 0 24px rgba(182, 255, 0, 0.35);
+    }
+    .neon-text-glow {
+      text-shadow: 0 0 20px rgba(182, 255, 0, 0.45);
+    }
+    /* Custom scrollbar minimalis */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2E2E36;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B6FF00;
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen selection:bg-neon selection:text-obsidian-950">
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-obsidian-950 text-white text-[11px] sm:text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <p class="font-medium tracking-wide">
+        <span class="text-neon font-bold">PROMO SPESIAL:</span> Gunakan kode <span class="font-mono bg-white/10 px-1.5 py-0.5 rounded text-neon font-bold">FOOTLAB10</span> untuk diskon 10% semua sepatu!
+      </p>
+      <div class="flex items-center gap-4 text-white/75">
+        <button onclick="openSizeGuideModal()" class="hover:text-neon transition-colors font-semibold underline">Panduan Ukuran</button>
+        <button onclick="switchPage('orders')" class="hover:text-neon transition-colors font-semibold">Lacak Pesanan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-obsidian-950/95 backdrop-blur-md text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo FOOTLAB -->
+      <a href="#home" onclick="switchPage('store')" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-neon text-obsidian-950 flex items-center justify-center font-display font-extrabold text-xl shadow-lg group-hover:rotate-6 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17h16M4 13l4-6 5 4 7-5"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white block leading-none">
+            FOOT<span class="text-neon">LAB</span>
+          </span>
+          <span class="text-[9px] tracking-[0.22em] text-white/60 uppercase font-bold block mt-0.5">Step Up Your Style.</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-bold uppercase tracking-wider text-white/80">
+        <a href="#home" onclick="switchPage('store')" class="hover:text-neon transition-colors">Home</a>
+        <a href="#katalog" onclick="switchPage('store')" class="hover:text-neon transition-colors">Shop</a>
+        <a href="#kategori" onclick="switchPage('store')" class="hover:text-neon transition-colors">Kategori</a>
+        <a href="#promo" onclick="switchPage('store')" class="hover:text-neon transition-colors">Promo</a>
+        <a href="#tentang" onclick="switchPage('store')" class="hover:text-neon transition-colors">Tentang Kami</a>
+        <a href="#kontak" onclick="switchPage('store')" class="hover:text-neon transition-colors">Kontak</a>
+      </nav>
+
+      <!-- Search Bar + Action Icons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Search Input Desktop -->
+        <div class="hidden md:flex items-center bg-obsidian-800 border border-white/10 focus-within:border-neon rounded-xl px-3 py-2 w-56 lg:w-64 transition-colors">
+          <svg class="w-4 h-4 text-white/50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" id="globalSearchInput" oninput="handleGlobalSearch(this.value)" placeholder="Cari sneakers, running..."
+            class="bg-transparent text-xs text-white placeholder:text-white/45 px-2.5 w-full outline-none"/>
+        </div>
+
+        <!-- Wishlist Button -->
+        <button onclick="openWishlistDrawer()" title="Wishlist Favorit"
+          class="relative p-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-white hover:text-neon border border-white/10 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          <span id="wishlistBadge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-white text-obsidian-950 font-extrabold text-[10px] flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button onclick="openCartDrawer()" title="Keranjang Belanja"
+          class="relative p-2.5 rounded-xl bg-neon hover:bg-neon-hover text-obsidian-950 font-bold transition-all flex items-center gap-1.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span id="cartBadge" class="px-1.5 py-0.5 rounded-md bg-obsidian-950 text-neon font-display font-extrabold text-xs">0</span>
+        </button>
+
+        <!-- Riwayat Pesanan & Admin Button -->
+        <button onclick="switchPage('orders')" title="Riwayat Pesanan"
+          class="hidden sm:flex px-3 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-xs font-bold text-white border border-white/10 transition-colors">
+          Pesanan
+        </button>
+
+        <button onclick="handleAdminNavClick()" id="adminNavBtn"
+          class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-neon hover:text-obsidian-950 text-xs font-bold text-neon border border-neon/40 transition-all">
+          Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN STOREFRONT VIEW ==================== -->
+  <main id="storeView" class="flex-1">
+
+    <!-- 1. HERO BANNER -->
+    <section id="home" class="bg-obsidian-950 text-white relative overflow-hidden">
+      <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#B6FF00 1px, transparent 1px); background-size: 28px 28px;"></div>
+      <div class="absolute -right-32 -top-32 w-[500px] h-[500px] rounded-full bg-neon/15 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-neon/40 text-neon text-xs font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-neon animate-ping"></span>
+              <span>New Season Collection 2026</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-[64px] leading-[1.05] tracking-tight uppercase">
+              STEP UP <br/>
+              <span class="text-neon neon-text-glow">YOUR STYLE.</span>
+            </h1>
+
+            <p class="text-white/75 text-base sm:text-lg max-w-xl leading-relaxed">
+              Temukan sepatu favoritmu dengan desain keren dan kenyamanan untuk setiap langkah. Koleksi kurasi sneakers, running, hingga performance shoes terbaik.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#katalog" class="px-8 py-4 rounded-2xl bg-neon hover:bg-neon-hover text-obsidian-950 font-display font-extrabold text-sm sm:text-base uppercase tracking-wider neon-glow transition-all inline-flex items-center gap-2.5">
+                <span>BELANJA SEKARANG</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+              <button onclick="openSizeGuideModal()" class="px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/20 text-white font-display font-bold text-sm transition-all">
+                Cek Panduan Ukuran
+              </button>
+            </div>
+
+            <!-- Metrics -->
+            <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/10 max-w-md">
+              <div>
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-neon">100%</p>
+                <p class="text-xs text-white/60 mt-0.5">Original & Terjamin</p>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">24 Jam</p>
+                <p class="text-xs text-white/60 mt-0.5">Pengiriman Cepat</p>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-neon">4.9★</p>
+                <p class="text-xs text-white/60 mt-0.5">Rating Pelanggan</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Hero Image -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-obsidian-800 to-obsidian-950 border border-white/15 p-4 sm:p-6 shadow-2xl">
+              <div class="relative rounded-2xl overflow-hidden aspect-[4/3]">
+                <img
+                  id="heroBannerImage"
+                  src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85"
+                  onerror="this.src='https://placehold.co/900x680/121215/B6FF00?text=FOOTLAB+PRO+SERIES'"
+                  alt="FOOTLAB Featured Sneaker"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute top-4 left-4 px-3 py-1.5 rounded-xl bg-obsidian-950/85 backdrop-blur-md border border-neon/40 text-neon text-xs font-extrabold uppercase tracking-wider">
+                  Editor's Pick
+                </div>
+                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-obsidian-950/85 backdrop-blur-md border border-white/15 flex items-center justify-between gap-3">
+                  <div>
+                    <p id="heroPromoTitle" class="font-display font-bold text-white text-sm sm:text-base">FOOTLAB AeroVolt X1 Runner</p>
+                    <p id="heroPromoSubtitle" class="text-xs text-white/70">Ringan, responsif, dan bantalan empuk untuk lari maupun harian</p>
+                  </div>
+                  <a href="#katalog" class="px-4 py-2 rounded-xl bg-neon text-obsidian-950 font-display font-extrabold text-xs shrink-0">
+                    Lihat
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KATEGORI SEPATU -->
+    <section id="kategori" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-obsidian-700 bg-neon px-2.5 py-1 rounded-md">Eksplorasi Gaya</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-obsidian-950 mt-2">Kategori Sepatu FOOTLAB</h2>
+        </div>
+        <button onclick="resetAllFilters()" class="text-xs font-bold text-obsidian-950 underline hover:text-obsidian-700 self-start sm:self-auto">
+          Tampilkan Semua Kategori
+        </button>
+      </div>
+
+      <div id="categoryCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <!-- Dirender via JS -->
+      </div>
+    </section>
+
+    <!-- 3. KATALOG PRODUK + FILTER LENGKAP -->
+    <section id="katalog" class="py-12 bg-zinc-50 border-y border-zinc-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-obsidian-950">Koleksi Terlengkap</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-obsidian-950 mt-1">Katalog Sepatu</h2>
+          </div>
+
+          <!-- Mobile Search + Sort -->
+          <div class="flex flex-wrap items-center gap-3">
+            <input type="text" id="mobileSearchInput" oninput="handleGlobalSearch(this.value)" placeholder="Cari nama / merek sepatu..."
+              class="md:hidden px-4 py-2.5 rounded-xl bg-white border border-zinc-300 text-xs font-medium outline-none w-full sm:w-56"/>
+            <select id="sortSelect" onchange="renderCatalog()" class="px-4 py-2.5 rounded-xl bg-white border border-zinc-300 text-xs font-bold text-obsidian-950 outline-none">
+              <option value="featured">Urutkan: Unggulan</option>
+              <option value="newest">Terbaru</option>
+              <option value="bestseller">Terlaris</option>
+              <option value="price-asc">Harga: Termurah</option>
+              <option value="price-desc">Harga: Termahal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Sidebar Filter -->
+          <aside class="lg:col-span-3 bg-white rounded-3xl p-6 border border-zinc-200/90 shadow-sm space-y-6">
+            <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
+              <h3 class="font-display font-extrabold text-base text-obsidian-950">Filter Produk</h3>
+              <button onclick="resetAllFilters()" class="text-xs font-bold text-red-600 hover:underline">Reset</button>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-zinc-500 mb-2">Kategori</label>
+              <select id="filterCategory" onchange="renderCatalog()" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold text-obsidian-950 outline-none">
+                <option value="ALL">Semua Kategori</option>
+                <option value="Sneakers">Sneakers</option>
+                <option value="Running Shoes">Running Shoes</option>
+                <option value="Casual Shoes">Casual Shoes</option>
+                <option value="Basketball Shoes">Basketball Shoes</option>
+                <option value="Skate Shoes">Skate Shoes</option>
+                <option value="Boots">Boots</option>
+              </select>
+            </div>
+
+            <!-- Filter Ukuran -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">Ukuran (EU)</label>
+                <button onclick="openSizeGuideModal()" class="text-[11px] font-bold underline text-obsidian-950">Size Chart</button>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5" id="filterSizeButtons">
+                <!-- Dirender via JS (38-44) -->
+              </div>
+            </div>
+
+            <!-- Filter Warna -->
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-zinc-500 mb-2">Warna</label>
+              <select id="filterColor" onchange="renderCatalog()" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold text-obsidian-950 outline-none">
+                <option value="ALL">Semua Warna</option>
+                <option value="Hitam">Hitam</option>
+                <option value="Putih">Putih</option>
+                <option value="Hijau Neon">Hijau Neon</option>
+                <option value="Merah">Merah</option>
+                <option value="Abu-abu">Abu-abu</option>
+                <option value="Cokelat">Cokelat</option>
+              </select>
+            </div>
+
+            <!-- Filter Harga Maksimal -->
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-zinc-500 uppercase">Harga Maksimal</span>
+                <span id="filterMaxPriceLabel" class="text-obsidian-950">Rp 2.500.000</span>
+              </div>
+              <input type="range" id="filterMaxPrice" min="300000" max="2500000" step="100000" value="2500000"
+                oninput="document.getElementById('filterMaxPriceLabel').textContent = formatRupiah(this.value); renderCatalog();"
+                class="w-full accent-obsidian-950 cursor-pointer"/>
+            </div>
+          </aside>
+
+          <!-- Grid Produk Sepatu -->
+          <div class="lg:col-span-9">
+            <div class="mb-4 flex items-center justify-between text-xs text-zinc-500">
+              <span>Menampilkan <strong id="catalogResultCount" class="text-obsidian-950">0</strong> produk sepatu</span>
+            </div>
+            <div id="productsGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+              <!-- Kartu Produk Dirender via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROMO & VOUCHER BANNER -->
+    <section id="promo" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-obsidian-950 text-white p-8 sm:p-12 relative overflow-hidden border border-white/10">
+        <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-neon/20 blur-3xl pointer-events-none"></div>
+        <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-8">
+            <span class="px-3 py-1 rounded-full bg-neon text-obsidian-950 text-xs font-extrabold uppercase tracking-wider">Penawaran Eksklusif</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-4">Klaim Voucher Diskon Belanja Pertama</h2>
+            <p class="text-white/75 text-sm sm:text-base mt-2 max-w-2xl">
+              Salin kode voucher di bawah ini dan masukkan pada keranjang belanja untuk mendapatkan potongan harga langsung sebelum checkout.
+            </p>
+            <div id="activeVouchersDisplay" class="flex flex-wrap gap-3 mt-6">
+              <!-- Voucher chips dirender via JS -->
+            </div>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <a href="#katalog" class="px-7 py-4 rounded-2xl bg-neon hover:bg-neon-hover text-obsidian-950 font-display font-extrabold text-sm uppercase tracking-wider neon-glow transition-all">
+              Pakai Voucher Sekarang
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ALASAN MEMILIH FOOTLAB & TENTANG KAMI -->
+    <section id="tentang" class="py-16 bg-zinc-50 border-t border-zinc-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest bg-neon text-obsidian-950 px-3 py-1 rounded-md">Kenapa FOOTLAB?</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-obsidian-950 mt-3">Kualitas Tanpa Kompromi di Setiap Langkah</h2>
+          <p class="text-zinc-600 text-sm sm:text-base mt-2">FOOTLAB hadir sebagai destinasi utama pecinta sneakers dan olahraga dengan kurasi sepatu autentik dan pelayanan cepat.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-obsidian-950 text-neon flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-obsidian-950">100% Produk Autentik</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">Setiap pasang sepatu melalui proses inspeksi kualitas ketat sebelum dikirim ke alamat Anda.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-obsidian-950 text-neon flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-obsidian-950">Garansi Tukar Ukuran</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">Salah pilih ukuran? Kami bantu penukaran ukuran selama stok tersedia dan kondisi sepatu masih baru.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-obsidian-950 text-neon flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-obsidian-950">Pembayaran Aman</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">Mendukung QRIS, Virtual Account Bank, E-Wallet, hingga COD dengan verifikasi status otomatis.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-obsidian-950 text-neon flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-obsidian-950">Pengiriman Kilat</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">Pesanan diproses di hari yang sama dengan pelacakan status transparan hingga tiba di depan pintu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== VIEW 2: RIWAYAT & PELACAKAN PESANAN PELANGGAN ==================== -->
+  <section id="ordersView" class="hidden flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div>
+        <button onclick="switchPage('store')" class="text-xs font-bold text-zinc-500 hover:text-obsidian-950 mb-2 inline-flex items-center gap-1">
+          ← Kembali Belanja
+        </button>
+        <h1 class="font-display font-extrabold text-3xl text-obsidian-950">Riwayat & Pelacakan Pesanan</h1>
+        <p class="text-xs sm:text-sm text-zinc-600 mt-1">Pantau status pembayaran, proses pengemasan, hingga pengiriman paket Anda.</p>
+      </div>
+      <a href="https://wa.me/6282324164942?text=Halo%20Admin%20FOOTLAB%2C%20saya%20ingin%20menanyakan%20status%20pesanan%20sepatu%20saya." target="_blank"
+        class="px-4 py-3 rounded-xl bg-[#25D366] text-white font-display font-bold text-xs flex items-center gap-2 self-start shadow">
+        <span>Hubungi Admin via WhatsApp</span>
+      </a>
+    </div>
+
+    <!-- Cari Nomor Pesanan -->
+    <div class="bg-white p-4 rounded-2xl border border-zinc-200 mb-6 flex gap-2">
+      <input type="text" id="orderSearchInput" oninput="renderCustomerOrders()" placeholder="Cari berdasarkan Nomor Pesanan (Contoh: FL-2026...)..."
+        class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold outline-none"/>
+    </div>
+
+    <div id="customerOrdersList" class="space-y-4">
+      <!-- Dirender oleh JS -->
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: ADMIN DASHBOARD ==================== -->
+  <section id="adminView" class="hidden flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Top Admin Bar -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-200 mb-8">
+      <div>
+        <span class="px-2.5 py-1 rounded bg-neon text-obsidian-950 text-[11px] font-extrabold uppercase tracking-wider">FOOTLAB Backoffice</span>
+        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian-950 mt-2">Admin Dashboard Toko</h1>
+        <p class="text-xs text-zinc-500">Kelola katalog sepatu, stok per ukuran, voucher diskon, banner promo, dan pesanan pelanggan.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="openProductFormModal()" class="px-5 py-3 rounded-xl bg-obsidian-950 hover:bg-obsidian-800 text-neon font-display font-bold text-xs flex items-center gap-2 shadow">
+          <span>+ Tambah Sepatu Baru</span>
+        </button>
+        <button onclick="switchPage('store')" class="px-4 py-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-obsidian-950 font-bold text-xs">
+          Lihat Toko
+        </button>
+        <button onclick="logoutAdmin()" class="px-4 py-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs">
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Statistik Dashboard -->
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+      <div class="bg-white p-5 rounded-2xl border border-zinc-200 shadow-sm">
+        <span class="text-[11px] font-bold uppercase text-zinc-400">Total Produk</span>
+        <p id="admStatProducts" class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian-950 mt-2">0</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-zinc-200 shadow-sm">
+        <span class="text-[11px] font-bold uppercase text-zinc-400">Total Pesanan</span>
+        <p id="admStatOrders" class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian-950 mt-2">0</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-zinc-200 shadow-sm">
+        <span class="text-[11px] font-bold uppercase text-amber-600">Belum Dibayar</span>
+        <p id="admStatUnpaid" class="font-display font-extrabold text-2xl sm:text-3xl text-amber-600 mt-2">0</p>
+      </div>
+      <div class="bg-obsidian-950 text-white p-5 rounded-2xl shadow-sm">
+        <span class="text-[11px] font-bold uppercase text-neon">Total Pendapatan</span>
+        <p id="admStatRevenue" class="font-display font-extrabold text-lg sm:text-xl text-neon mt-2">Rp 0</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-zinc-200 shadow-sm col-span-2 lg:col-span-1">
+        <span class="text-[11px] font-bold uppercase text-zinc-400">Produk Terlaris</span>
+        <p id="admStatBestSeller" class="font-display font-bold text-xs text-obsidian-950 mt-2 line-clamp-2">-</p>
+      </div>
+    </div>
+
+    <!-- Tabs Admin -->
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button onclick="switchAdminTab('products')" id="tabBtnProducts" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-obsidian-950 text-neon">
+        Manajemen Produk & Stok
+      </button>
+      <button onclick="switchAdminTab('orders')" id="tabBtnOrders" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-zinc-100 text-obsidian-950">
+        Pesanan & Pembayaran
+      </button>
+      <button onclick="switchAdminTab('marketing')" id="tabBtnMarketing" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-zinc-100 text-obsidian-950">
+        Voucher & Banner Promo
+      </button>
+    </div>
+
+    <!-- Tab 1: Produk -->
+    <div id="adminTabProducts" class="bg-white rounded-3xl border border-zinc-200 overflow-hidden shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-zinc-50 border-b border-zinc-200 text-[11px] font-extrabold uppercase text-zinc-500">
+              <th class="py-3.5 px-5">Produk Sepatu</th>
+              <th class="py-3.5 px-5">Kategori & Warna</th>
+              <th class="py-3.5 px-5">Harga & Diskon</th>
+              <th class="py-3.5 px-5">Stok Ukuran</th>
+              <th class="py-3.5 px-5 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsTable" class="divide-y divide-zinc-100 text-xs"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 2: Pesanan -->
+    <div id="adminTabOrders" class="hidden bg-white rounded-3xl border border-zinc-200 overflow-hidden shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-zinc-50 border-b border-zinc-200 text-[11px] font-extrabold uppercase text-zinc-500">
+              <th class="py-3.5 px-5">No. Pesanan</th>
+              <th class="py-3.5 px-5">Pembeli & Alamat</th>
+              <th class="py-3.5 px-5">Item Sepatu</th>
+              <th class="py-3.5 px-5">Total & Metode</th>
+              <th class="py-3.5 px-5">Status Pesanan</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrdersTable" class="divide-y divide-zinc-100 text-xs"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 3: Voucher & Banner Promo -->
+    <div id="adminTabMarketing" class="hidden grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-3xl p-6 border border-zinc-200 shadow-sm space-y-4">
+        <h3 class="font-display font-extrabold text-lg text-obsidian-950">Buat Kode Voucher Diskon</h3>
+        <form id="createVoucherForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-zinc-600 mb-1">Kode Voucher (Huruf Kapital)</label>
+            <input type="text" id="newVoucherCode" required placeholder="Contoh: MERDEKA20" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-mono font-bold uppercase outline-none"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-zinc-600 mb-1">Persentase Diskon (%)</label>
+            <input type="number" id="newVoucherPercent" min="1" max="90" required placeholder="Contoh: 15" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold outline-none"/>
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-obsidian-950 text-neon font-bold text-xs">Tambah Voucher</button>
+        </form>
+        <div id="adminVoucherList" class="pt-3 border-t border-zinc-100 space-y-2"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 border border-zinc-200 shadow-sm space-y-4">
+        <h3 class="font-display font-extrabold text-lg text-obsidian-950">Kelola Banner Utama Beranda</h3>
+        <form id="updateBannerForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-zinc-600 mb-1">Judul Sepatu Unggulan Banner</label>
+            <input type="text" id="bannerTitleInput" value="FOOTLAB AeroVolt X1 Runner" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold outline-none"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-zinc-600 mb-1">Subjudul Banner</label>
+            <input type="text" id="bannerSubtitleInput" value="Ringan, responsif, dan bantalan empuk untuk lari maupun harian" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold outline-none"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-zinc-600 mb-1">URL Foto Banner Sepatu</label>
+            <input type="url" id="bannerImageInput" value="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-mono outline-none"/>
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-neon text-obsidian-950 font-extrabold text-xs">Perbarui Banner Beranda</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="kontak" class="bg-obsidian-950 text-white border-t border-white/10 pt-14 pb-10 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-neon text-obsidian-950 flex items-center justify-center font-display font-extrabold text-lg">F</div>
+            <span class="font-display font-extrabold text-2xl tracking-tight">FOOT<span class="text-neon">LAB</span></span>
+          </div>
+          <p class="text-white/70 text-xs sm:text-sm max-w-md leading-relaxed">
+            <strong>Step Up Your Style.</strong> Toko sepatu online modern yang menghadirkan koleksi sneakers, running shoes, basketball, hingga boots dengan kualitas terbaik dan pelayanan pelanggan responsif.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="https://wa.me/6282324164942" target="_blank" class="px-4 py-2 rounded-xl bg-[#25D366] text-white font-bold text-xs inline-flex items-center gap-2">
+              <span>WhatsApp: 0823-2416-4942</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-neon mb-3">Kategori</h4>
+          <ul class="space-y-2 text-xs text-white/70">
+            <li><a href="#katalog" onclick="quickFilterCategory('Sneakers')" class="hover:text-neon">Sneakers</a></li>
+            <li><a href="#katalog" onclick="quickFilterCategory('Running Shoes')" class="hover:text-neon">Running Shoes</a></li>
+            <li><a href="#katalog" onclick="quickFilterCategory('Basketball Shoes')" class="hover:text-neon">Basketball Shoes</a></li>
+            <li><a href="#katalog" onclick="quickFilterCategory('Casual Shoes')" class="hover:text-neon">Casual Shoes</a></li>
+            <li><a href="#katalog" onclick="quickFilterCategory('Skate Shoes')" class="hover:text-neon">Skate Shoes</a></li>
+            <li><a href="#katalog" onclick="quickFilterCategory('Boots')" class="hover:text-neon">Boots</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-neon mb-3">Layanan Pelanggan</h4>
+          <ul class="space-y-2 text-xs text-white/70">
+            <li><button onclick="openSizeGuideModal()" class="hover:text-neon">Panduan Ukuran Sepatu</button></li>
+            <li><button onclick="switchPage('orders')" class="hover:text-neon">Cek Status Pesanan</button></li>
+            <li><button onclick="handleAdminNavClick()" class="hover:text-neon">Portal Admin Toko</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <p>&copy; 2026 FOOTLAB Footwear Store. All rights reserved.</p>
+        <p>Step Up Your Style.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: DETAIL PRODUK & PILIH UKURAN ==================== -->
+  <div id="productDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl my-6">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-100">
+        <span id="detailCategoryTag" class="text-xs font-extrabold uppercase tracking-wider bg-obsidian-950 text-neon px-3 py-1 rounded-lg">Sneakers</span>
+        <button onclick="closeProductDetailModal()" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-obsidian-950 font-bold text-lg flex items-center justify-center">&times;</button>
+      </div>
+
+      <div class="p-6 sm:p-8 grid md:grid-cols-12 gap-8">
+        <!-- Galeri Foto -->
+        <div class="md:col-span-6 space-y-3">
+          <div class="rounded-2xl overflow-hidden bg-zinc-100 aspect-square border border-zinc-200">
+            <img id="detailMainImg" src="" alt="Foto Sepatu" class="w-full h-full object-cover"/>
+          </div>
+          <div id="detailThumbnails" class="grid grid-cols-3 gap-2.5">
+            <!-- Thumbnail gallery -->
+          </div>
+        </div>
+
+        <!-- Info & Pemilihan Ukuran -->
+        <div class="md:col-span-6 flex flex-col justify-between space-y-5">
+          <div>
+            <p id="detailBrand" class="text-xs font-extrabold uppercase tracking-widest text-zinc-400">FOOTLAB</p>
+            <h2 id="detailName" class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian-950 mt-1">Nama Sepatu</h2>
+            <div class="flex items-center gap-3 mt-3">
+              <span id="detailPrice" class="font-display font-extrabold text-2xl text-obsidian-950">Rp 0</span>
+              <span id="detailOriginalPrice" class="text-sm text-zinc-400 line-through hidden">Rp 0</span>
+            </div>
+            <p id="detailDesc" class="text-xs sm:text-sm text-zinc-600 mt-3 leading-relaxed"></p>
+
+            <!-- Warna -->
+            <div class="mt-5">
+              <span class="text-xs font-bold uppercase text-zinc-500 block mb-1.5">Warna Terpilih: <strong id="detailColorText" class="text-obsidian-950">Hitam</strong></span>
+            </div>
+
+            <!-- Pilihan Ukuran Wajib -->
+            <div class="mt-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold uppercase text-obsidian-950">Pilih Ukuran (EU) *</span>
+                <button onclick="openSizeGuideModal()" class="text-xs font-bold underline text-zinc-600 hover:text-obsidian-950">Panduan Ukuran</button>
+              </div>
+              <div id="detailSizesGrid" class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                <!-- Size buttons -->
+              </div>
+              <p id="detailStockInfo" class="text-xs text-zinc-500 mt-2">Silakan pilih ukuran untuk melihat ketersediaan stok.</p>
+            </div>
+
+            <!-- Jumlah -->
+            <div class="mt-4 flex items-center gap-4">
+              <span class="text-xs font-extrabold uppercase text-obsidian-950">Jumlah:</span>
+              <div class="flex items-center border border-zinc-300 rounded-xl overflow-hidden">
+                <button type="button" onclick="changeDetailQty(-1)" class="px-3.5 py-2 bg-zinc-50 hover:bg-zinc-100 font-bold text-sm">-</button>
+                <span id="detailQtyValue" class="px-4 py-2 font-display font-extrabold text-sm">1</span>
+                <button type="button" onclick="changeDetailQty(1)" class="px-3.5 py-2 bg-zinc-50 hover:bg-zinc-100 font-bold text-sm">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi -->
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-zinc-100">
+            <button onclick="addDetailProductToCart(false)" class="py-3.5 px-4 rounded-xl bg-obsidian-950 hover:bg-obsidian-800 text-white font-display font-bold text-xs sm:text-sm transition-all">
+              + Keranjang
+            </button>
+            <button onclick="addDetailProductToCart(true)" class="py-3.5 px-4 rounded-xl bg-neon hover:bg-neon-hover text-obsidian-950 font-display font-extrabold text-xs sm:text-sm shadow-lg transition-all">
+              Beli Sekarang
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ulasan Pelanggan -->
+      <div class="bg-zinc-50 px-6 sm:px-8 py-5 border-t border-zinc-200/80">
+        <h4 class="font-display font-bold text-sm text-obsidian-950 mb-3">Ulasan Pembeli Terverifikasi</h4>
+        <div id="detailReviewsList" class="grid sm:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER KERANJANG BELANJA ==================== -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/65 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl">
+      <!-- Header Cart -->
+      <div class="px-6 py-5 bg-obsidian-950 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-lg">Keranjang Belanja</h3>
+          <p class="text-xs text-white/65">Data tersimpan otomatis di browser Anda</p>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">&times;</button>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Dirender oleh JS -->
+      </div>
+
+      <!-- Voucher & Summary -->
+      <div class="p-6 bg-zinc-50 border-t border-zinc-200 space-y-4">
+        <!-- Input Voucher -->
+        <div class="flex gap-2">
+          <input type="text" id="voucherInput" placeholder="Kode Voucher (Contoh: FOOTLAB10)"
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-zinc-300 text-xs font-mono font-bold uppercase outline-none"/>
+          <button onclick="applyVoucherCode()" class="px-4 py-2.5 rounded-xl bg-obsidian-950 text-neon font-bold text-xs">
+            Pakai
+          </button>
+        </div>
+
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-zinc-600">
+            <span>Subtotal Produk</span>
+            <span id="cartSubtotal" class="font-bold text-obsidian-950">Rp 0</span>
+          </div>
+          <div class="flex justify-between text-emerald-600">
+            <span>Diskon Voucher</span>
+            <span id="cartDiscount" class="font-bold">- Rp 0</span>
+          </div>
+          <div class="flex justify-between text-zinc-600">
+            <span>Estimasi Ongkos Kirim</span>
+            <span id="cartShipping" class="font-bold text-obsidian-950">Rp 20.000</span>
+          </div>
+          <div class="flex justify-between text-base font-display font-extrabold text-obsidian-950 pt-2 border-t border-zinc-200">
+            <span>Total Pembayaran</span>
+            <span id="cartTotal">Rp 0</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="closeCartDrawer()" class="py-3 rounded-xl bg-white border border-zinc-300 text-obsidian-950 font-bold text-xs">
+            Lanjutkan Belanja
+          </button>
+          <button onclick="openCheckoutModal()" class="py-3 rounded-xl bg-neon hover:bg-neon-hover text-obsidian-950 font-display font-extrabold text-xs shadow">
+            Checkout Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER WISHLIST FAVORIT ==================== -->
+  <div id="wishlistDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/65 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl">
+      <div class="px-6 py-5 bg-obsidian-950 text-white flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg">Wishlist Sepatu Favorit</h3>
+        <button onclick="closeWishlistDrawer()" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">&times;</button>
+      </div>
+      <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-3"></div>
+      <div class="p-5 border-t border-zinc-200">
+        <button onclick="closeWishlistDrawer()" class="w-full py-3 rounded-xl bg-obsidian-950 text-neon font-bold text-xs">Tutup Wishlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CHECKOUT & PAYMENT GATEWAY (SANDBOX) ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-6">
+      <div class="px-6 py-5 bg-obsidian-950 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-neon">Secure Checkout • Sandbox Mode</span>
+          <h3 class="font-display font-extrabold text-xl">Pengiriman & Pembayaran</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">&times;</button>
+      </div>
+
+      <form id="checkoutForm" class="p-6 sm:p-8 grid md:grid-cols-12 gap-6">
+        <!-- Form Alamat Pembeli -->
+        <div class="md:col-span-7 space-y-4">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-obsidian-950 border-b border-zinc-100 pb-2">1. Data Penerima & Alamat</h4>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-600 mb-1">Nama Lengkap Pembeli *</label>
+              <input type="text" id="chkName" required placeholder="Nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold outline-none"/>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-600 mb-1">Nomor WhatsApp *</label>
+              <input type="tel" id="chkWa" required placeholder="082324164942" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold outline-none"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-zinc-600 mb-1">Email Aktif *</label>
+            <input type="email" id="chkEmail" required placeholder="email@contoh.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold outline-none"/>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-zinc-600 mb-1">Alamat Lengkap (Jalan, No. Rumah, Patokan) *</label>
+            <textarea id="chkAddress" rows="2" required placeholder="Jl. Contoh No. 12..." class="w-full px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-medium outline-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-600 mb-1">Provinsi *</label>
+              <input type="text" id="chkProvince" required placeholder="Sulawesi Tenggara" class="w-full px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold outline-none"/>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-600 mb-1">Kota / Kabupaten *</label>
+              <input type="text" id="chkCity" required placeholder="Kota Kendari" class="w-full px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold outline-none"/>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-600 mb-1">Kecamatan *</label>
+              <input type="text" id="chkDistrict" required placeholder="Kadia" class="w-full px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold outline-none"/>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-600 mb-1">Kode Pos *</label>
+              <input type="text" id="chkPostal" required placeholder="93117" class="w-full px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold outline-none"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-zinc-600 mb-1">Catatan Pesanan (Opsional)</label>
+            <input type="text" id="chkNotes" placeholder="Contoh: Tolong packing double box" class="w-full px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-medium outline-none"/>
+          </div>
+        </div>
+
+        <!-- Ringkasan & Metode Pembayaran -->
+        <div class="md:col-span-5 bg-zinc-50 p-5 rounded-2xl border border-zinc-200 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <h4 class="font-display font-bold text-sm uppercase tracking-wider text-obsidian-950 border-b border-zinc-200 pb-2">2. Metode Pembayaran</h4>
+
+            <div class="space-y-2 text-xs">
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-zinc-200 cursor-pointer">
+                <input type="radio" name="payMethod" value="QRIS (Midtrans/Xendit Sandbox)" checked class="accent-obsidian-950"/>
+                <span class="font-bold">QRIS (Semua E-Wallet & M-Banking)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-zinc-200 cursor-pointer">
+                <input type="radio" name="payMethod" value="Virtual Account Bank (BCA/BNI/BRI/Mandiri)" class="accent-obsidian-950"/>
+                <span class="font-bold">Transfer Bank / Virtual Account</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-zinc-200 cursor-pointer">
+                <input type="radio" name="payMethod" value="E-Wallet (GoPay / OVO / DANA / ShopeePay)" class="accent-obsidian-950"/>
+                <span class="font-bold">E-Wallet Instan</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-zinc-200 cursor-pointer">
+                <input type="radio" name="payMethod" value="COD (Bayar di Tempat)" class="accent-obsidian-950"/>
+                <span class="font-bold">COD (Bayar di Tempat)</span>
+              </label>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-200 space-y-1 text-xs">
+              <div id="checkoutItemsMini" class="max-h-28 overflow-y-auto space-y-1 text-zinc-600 mb-2"></div>
+              <div class="flex justify-between"><span>Ongkos Kirim:</span><span id="chkShippingText" class="font-bold">Rp 20.000</span></div>
+              <div class="flex justify-between text-base font-display font-extrabold text-obsidian-950 pt-2 border-t border-zinc-200">
+                <span>Total Bayar:</span>
+                <span id="chkTotalText">Rp 0</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-neon hover:bg-neon-hover text-obsidian-950 font-display font-extrabold text-xs sm:text-sm shadow-lg transition-all">
+            Buat Pesanan & Bayar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PAYMENT GATEWAY SIMULATOR (SANDBOX) ==================== -->
+  <div id="paymentGatewayModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border-2 border-neon">
+      <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase">Payment Gateway Sandbox</span>
+      <h3 class="font-display font-extrabold text-2xl text-obsidian-950 mt-3">Menunggu Pembayaran</h3>
+      <p class="text-xs text-zinc-600 mt-1">Order ID: <strong id="pgOrderId" class="font-mono text-obsidian-950">FL-20260001</strong></p>
+
+      <div class="my-5 p-4 rounded-2xl bg-zinc-50 border border-zinc-200">
+        <p class="text-xs text-zinc-500">Total Tagihan:</p>
+        <p id="pgAmountText" class="font-display font-extrabold text-2xl text-obsidian-950 mt-0.5">Rp 0</p>
+        <p id="pgMethodText" class="text-xs font-bold text-zinc-700 mt-1">QRIS</p>
+        <div class="mt-3 flex justify-center">
+          <div class="p-3 bg-white border border-zinc-300 rounded-xl inline-block">
+            <!-- Ilustrasi QRIS Sandbox -->
+            <svg class="w-28 h-28 text-obsidian-950" viewBox="0 0 100 100" fill="currentColor">
+              <rect x="10" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="6"/>
+              <rect x="17" y="17" width="11" height="11"/>
+              <rect x="65" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="6"/>
+              <rect x="72" y="17" width="11" height="11"/>
+              <rect x="10" y="65" width="25" height="25" fill="none" stroke="currentColor" stroke-width="6"/>
+              <rect x="17" y="72" width="11" height="11"/>
+              <rect x="45" y="15" width="10" height="10"/><rect x="45" y="35" width="10" height="20"/>
+              <rect x="15" y="45" width="20" height="10"/><rect x="65" y="45" width="25" height="10"/>
+              <rect x="45" y="65" width="15" height="25"/><rect x="70" y="70" width="20" height="20"/>
+            </svg>
+          </div>
+        </div>
+        <p class="text-[11px] text-zinc-500 mt-2">Mode Pengujian: Klik tombol simulasi webhook di bawah untuk memverifikasi status pembayaran.</p>
+      </div>
+
+      <div class="space-y-2">
+        <button onclick="simulatePaymentWebhook('PAID')" class="w-full py-3 rounded-xl bg-neon hover:bg-neon-hover text-obsidian-950 font-display font-extrabold text-xs shadow">
+          ✓ Simulasi Webhook: Pembayaran Berhasil
+        </button>
+        <button onclick="simulatePaymentWebhook('PENDING')" class="w-full py-2.5 rounded-xl bg-obsidian-950 text-white font-bold text-xs">
+          Simpan Sebagai Menunggu Pembayaran
+        </button>
+        <button onclick="simulatePaymentWebhook('FAILED')" class="w-full py-2 rounded-xl text-xs font-bold text-red-600 hover:underline">
+          Batalkan / Simulasi Gagal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PANDUAN UKURAN (SIZE CHART) ==================== -->
+  <div id="sizeGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-zinc-100">
+        <h3 class="font-display font-extrabold text-lg text-obsidian-950">Panduan Ukuran Sepatu FOOTLAB</h3>
+        <button onclick="closeSizeGuideModal()" class="text-xl font-bold text-zinc-400 hover:text-obsidian-950">&times;</button>
+      </div>
+      <p class="text-xs text-zinc-600 mt-2 mb-4">Ukur panjang telapak kaki Anda dari tumit hingga ujung jari terpanjang dalam sentimeter (cm):</p>
+      <div class="overflow-hidden rounded-2xl border border-zinc-200">
+        <table class="w-full text-xs text-center">
+          <thead class="bg-obsidian-950 text-neon font-display">
+            <tr>
+              <th class="py-2.5">Ukuran EU</th>
+              <th class="py-2.5">Ukuran US</th>
+              <th class="py-2.5">Panjang Kaki (CM)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-200 font-semibold">
+            <tr><td class="py-2">38</td><td>6</td><td>24.0 cm</td></tr>
+            <tr><td class="py-2">39</td><td>6.5</td><td>24.5 cm</td></tr>
+            <tr><td class="py-2">40</td><td>7.5</td><td>25.5 cm</td></tr>
+            <tr><td class="py-2">41</td><td>8</td><td>26.0 cm</td></tr>
+            <tr><td class="py-2">42</td><td>9</td><td>27.0 cm</td></tr>
+            <tr><td class="py-2">43</td><td>9.5</td><td>27.5 cm</td></tr>
+            <tr><td class="py-2">44</td><td>10.5</td><td>28.5 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button onclick="closeSizeGuideModal()" class="mt-5 w-full py-3 rounded-xl bg-obsidian-950 text-neon font-bold text-xs">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL LOGIN ADMIN ==================== -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-7 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-zinc-100">
+        <h3 class="font-display font-extrabold text-lg text-obsidian-950">Login Admin FOOTLAB</h3>
+        <button onclick="closeAdminLoginModal()" class="text-xl font-bold text-zinc-400">&times;</button>
+      </div>
+      <form id="adminLoginForm" class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-zinc-600 mb-1">Username Admin</label>
+          <input type="text" id="admUser" value="admin" required class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold outline-none"/>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-zinc-600 mb-1">Password</label>
+          <input type="password" id="admPass" value="footlab2026" required class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold outline-none"/>
+        </div>
+        <p class="text-[11px] text-zinc-500 bg-zinc-100 p-2.5 rounded-xl">Akun Demo: <code class="font-bold text-obsidian-950">admin</code> / <code class="font-bold text-obsidian-950">footlab2026</code></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-obsidian-950 text-neon font-display font-extrabold text-xs">Masuk Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL TAMBAH / EDIT PRODUK ADMIN ==================== -->
+  <div id="productFormModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl my-6">
+      <div class="flex items-center justify-between pb-3 border-b border-zinc-100">
+        <h3 id="prodFormModalTitle" class="font-display font-extrabold text-lg text-obsidian-950">Tambah Produk Sepatu</h3>
+        <button onclick="closeProductFormModal()" class="text-xl font-bold text-zinc-400">&times;</button>
+      </div>
+      <form id="adminProductForm" class="mt-4 space-y-3.5">
+        <input type="hidden" id="editProdId"/>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-zinc-600 mb-1">Nama Sepatu *</label>
+            <input type="text" id="prodName" required placeholder="FOOTLAB Volt Runner" class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold outline-none"/>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-zinc-600 mb-1">Merek *</label>
+            <input type="text" id="prodBrand" value="FOOTLAB" required class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold outline-none"/>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-zinc-600 mb-1">Kategori *</label>
+            <select id="prodCategory" class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold outline-none">
+              <option value="Sneakers">Sneakers</option>
+              <option value="Running Shoes">Running Shoes</option>
+              <option value="Casual Shoes">Casual Shoes</option>
+              <option value="Basketball Shoes">Basketball Shoes</option>
+              <option value="Skate Shoes">Skate Shoes</option>
+              <option value="Boots">Boots</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-zinc-600 mb-1">Warna Utama *</label>
+            <select id="prodColor" class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold outline-none">
+              <option value="Hitam">Hitam</option>
+              <option value="Putih">Putih</option>
+              <option value="Hijau Neon">Hijau Neon</option>
+              <option value="Merah">Merah</option>
+              <option value="Abu-abu">Abu-abu</option>
+              <option value="Cokelat">Cokelat</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-zinc-600 mb-1">Harga Normal (Rp) *</label>
+            <input type="number" id="prodPrice" required placeholder="650000" class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold outline-none"/>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-zinc-600 mb-1">Harga Diskon (Opsional)</label>
+            <input type="number" id="prodDiscountPrice" placeholder="549000" class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold outline-none"/>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-zinc-600 mb-1">URL Foto Sepatu (atau Unggah File Gambar)</label>
+          <input type="url" id="prodImageUrl" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-mono outline-none mb-1.5"/>
+          <input type="file" accept="image/*" onchange="handleAdminImageUpload(event)" class="text-[11px] text-zinc-500"/>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-zinc-600 mb-1">Stok Per Ukuran (38–44)</label>
+          <input type="number" id="prodStockPerSize" value="8" min="0" required class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold outline-none"/>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-zinc-600 mb-1">Deskripsi Produk *</label>
+          <textarea id="prodDesc" rows="2" required placeholder="Deskripsi kenyamanan, sol, dan bahan sepatu..." class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs outline-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-obsidian-950 text-neon font-display font-extrabold text-xs">Simpan Produk</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING WHATSAPP CS ==================== -->
+  <a href="https://wa.me/6282324164942?text=Halo%20Admin%20FOOTLAB%2C%20saya%20ingin%20bertanya%20mengenai%20produk%20sepatu." target="_blank"
+    title="Chat WhatsApp Admin FOOTLAB"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-display font-bold text-xs px-4 py-3.5 rounded-full shadow-2xl border-2 border-white transition-transform hover:scale-105">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    <span class="hidden sm:inline">Chat FOOTLAB</span>
+  </a>
+
+  <!-- ==================== JAVASCRIPT E-COMMERCE ENGINE ==================== -->
+  <script>
+    const ADMIN_WA = '6282324164942';
+    const ALL_SIZES = [38, 39, 40, 41, 42, 43, 44];
+
+    const CATEGORIES_META = [
+      { name: 'Sneakers', img: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=500&q=80' },
+      { name: 'Running Shoes', img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80' },
+      { name: 'Casual Shoes', img: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=500&q=80' },
+      { name: 'Basketball Shoes', img: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=500&q=80' },
+      { name: 'Skate Shoes', img: 'https://images.unsplash.com/photo-1520256862855-398228c41684?auto=format&fit=crop&w=500&q=80' },
+      { name: 'Boots', img: 'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=500&q=80' }
+    ];
+
+    const INITIAL_PRODUCTS = [
+      {
+        id: 'FL-SHOE-01',
+        name: 'FOOTLAB AeroVolt X1 Runner',
+        brand: 'FOOTLAB Performance',
+        category: 'Running Shoes',
+        color: 'Merah',
+        price: 799000,
+        discountPrice: 649000,
+        isNew: true,
+        isBestSeller: true,
+        desc: 'Sepatu lari ultra-ringan dengan teknologi bantalan NitroFoam dan upper breathable mesh untuk kecepatan maksimal di lintasan maupun jalan raya.',
+        images: [
+          'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85',
+          'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=85',
+          'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85'
+        ],
+        stockBySize: { 38: 5, 39: 8, 40: 12, 41: 10, 42: 9, 43: 6, 44: 4 },
+        reviews: [
+          { user: 'Dimas R.', rating: 5, comment: 'Empuk banget dipake lari 10K, ukuran pas sesuai size chart!' },
+          { user: 'Alya K.', rating: 5, comment: 'Pengiriman super cepat dan warna aslinya keren.' }
+        ]
+      },
+      {
+        id: 'FL-SHOE-02',
+        name: 'FOOTLAB NeonPulse Street Low',
+        brand: 'FOOTLAB Originals',
+        category: 'Sneakers',
+        color: 'Hijau Neon',
+        price: 699000,
+        discountPrice: 579000,
+        isNew: true,
+        isBestSeller: true,
+        desc: 'Sneakers ikonik dengan aksen hijau neon khas FOOTLAB, sol karet anti-slip, dan insole empuk untuk gaya streetwear seharian.',
+        images: [
+          'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=85',
+          'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=85',
+          'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85'
+        ],
+        stockBySize: { 38: 4, 39: 7, 40: 10, 41: 14, 42: 8, 43: 5, 44: 3 },
+        reviews: [
+          { user: 'Rizky F.', rating: 5, comment: 'Aksen neon-nya mencolok dan premium, cocok buat nongkrong.' }
+        ]
+      },
+      {
+        id: 'FL-SHOE-03',
+        name: 'FOOTLAB Obsidian Court Pro',
+        brand: 'FOOTLAB Hoops',
+        category: 'Basketball Shoes',
+        color: 'Hitam',
+        price: 1150000,
+        discountPrice: 949000,
+        isNew: false,
+        isBestSeller: true,
+        desc: 'Sepatu basket high-traction dengan penyangga pergelangan kaki stabil dan daya cengkeram kuat untuk manuver eksplosif di lapangan.',
+        images: [
+          'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=85',
+          'https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=800&q=85'
+        ],
+        stockBySize: { 38: 2, 39: 4, 40: 8, 41: 11, 42: 12, 43: 9, 44: 6 },
+        reviews: [
+          { user: 'Kevin T.', rating: 5, comment: 'Grip-nya lengket di lapangan indoor, ankle aman!' }
+        ]
+      },
+      {
+        id: 'FL-SHOE-04',
+        name: 'FOOTLAB PureWhite Minimalist',
+        brand: 'FOOTLAB Studio',
+        category: 'Casual Shoes',
+        color: 'Putih',
+        price: 580000,
+        discountPrice: 0,
+        isNew: true,
+        isBestSeller: false,
+        desc: 'Siluet bersih serba putih dengan material kulit sintetis premium yang mudah dibersihkan. Cocok dipadukan dengan outfit kasual maupun semi-formal.',
+        images: [
+          'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85',
+          'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85'
+        ],
+        stockBySize: { 38: 9, 39: 10, 40: 15, 41: 12, 42: 8, 43: 5, 44: 2 },
+        reviews: [
+          { user: 'Nadia S.', rating: 5, comment: 'Bersih, rapi, nyaman dipakai kuliah seharian.' }
+        ]
+      },
+      {
+        id: 'FL-SHOE-05',
+        name: 'FOOTLAB GrindDeck Vulcanized',
+        brand: 'FOOTLAB Skate',
+        category: 'Skate Shoes',
+        color: 'Hitam',
+        price: 540000,
+        discountPrice: 469000,
+        isNew: false,
+        isBestSeller: false,
+        desc: 'Konstruksi sol vulkanisir fleksibel dengan lapisan suede tahan gesekan untuk kontrol papan skateboard maksimal.',
+        images: [
+          'https://images.unsplash.com/photo-1520256862855-398228c41684?auto=format&fit=crop&w=800&q=85',
+          'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85'
+        ],
+        stockBySize: { 38: 6, 39: 8, 40: 9, 41: 9, 42: 7, 43: 4, 44: 2 },
+        reviews: [
+          { user: 'Fajar A.', rating: 5, comment: 'Boardfeel dapet banget dan sol kuat.' }
+        ]
+      },
+      {
+        id: 'FL-SHOE-06',
+        name: 'FOOTLAB TerraTrail Leather Boots',
+        brand: 'FOOTLAB Outdoor',
+        category: 'Boots',
+        color: 'Cokelat',
+        price: 1290000,
+        discountPrice: 1099000,
+        isNew: true,
+        isBestSeller: false,
+        desc: 'Sepatu boots tangguh dengan material kulit tahan cuaca dan outsole bergerigi dalam untuk petualangan maupun tampilan maskulin.',
+        images: [
+          'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=85'
+        ],
+        stockBySize: { 38: 2, 39: 3, 40: 6, 41: 8, 42: 7, 43: 5, 44: 4 },
+        reviews: [
+          { user: 'Hendra W.', rating: 5, comment: 'Kokoh dan nyaman, jahitan sangat rapi.' }
+        ]
+      }
+    ];
+
+    // State Aplikasi
+    let products = [];
+    let cart = [];
+    let wishlist = [];
+    let orders = [];
+    let vouchers = [
+      { code: 'FOOTLAB10', percent: 10 },
+      { code: 'SNEAKERHEAD', percent: 15 }
+    ];
+    let appliedVoucher = null;
+    let selectedFilterSize = null;
+    let searchKeyword = '';
+    let isAdminLoggedIn = false;
+
+    // State Modal Detail
+    let activeDetailProduct = null;
+    let activeDetailSize = null;
+    let activeDetailQty = 1;
+    let pendingOrderForPayment = null;
+
+    // ==================== STORAGE HELPERS ====================
+    function loadAllState() {
+      products = JSON.parse(localStorage.getItem('fl_products_v1') || 'null') || INITIAL_PRODUCTS;
+      cart = JSON.parse(localStorage.getItem('fl_cart_v1') || '[]');
+      wishlist = JSON.parse(localStorage.getItem('fl_wishlist_v1') || '[]');
+      orders = JSON.parse(localStorage.getItem('fl_orders_v1') || '[]');
+      vouchers = JSON.parse(localStorage.getItem('fl_vouchers_v1') || 'null') || vouchers;
+    }
+
+    function saveProducts() { localStorage.setItem('fl_products_v1', JSON.stringify(products)); }
+    function saveCart() { localStorage.setItem('fl_cart_v1', JSON.stringify(cart)); updateHeaderBadges(); }
+    function saveWishlist() { localStorage.setItem('fl_wishlist_v1', JSON.stringify(wishlist)); updateHeaderBadges(); }
+    function saveOrders() { localStorage.setItem('fl_orders_v1', JSON.stringify(orders)); }
+    function saveVouchers() { localStorage.setItem('fl_vouchers_v1', JSON.stringify(vouchers)); }
+
+    function formatRupiah(val) {
+      return 'Rp ' + Number(val || 0).toLocaleString('id-ID');
+    }
+
+    function getEffectivePrice(prod) {
+      return (prod.discountPrice && prod.discountPrice > 0 && prod.discountPrice < prod.price)
+        ? prod.discountPrice
+        : prod.price;
+    }
+
+    function getTotalStock(prod) {
+      return Object.values(prod.stockBySize || {}).reduce((a, b) => a + Number(b || 0), 0);
+    }
+
+    function showToast(msg, isError = false) {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `${isError ? 'bg-red-600 text-white' : 'bg-obsidian-950 text-neon border border-neon/40'} px-4 py-3 rounded-2xl shadow-2xl text-xs font-bold flex items-center gap-2 transition-all`;
+      el.innerHTML = `<span>${isError ? '!' : '✓'}</span><span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2800);
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchPage(page) {
+      document.getElementById('storeView').classList.add('hidden');
+      document.getElementById('ordersView').classList.add('hidden');
+      document.getElementById('adminView').classList.add('hidden');
+
+      if (page === 'store') {
+        document.getElementById('storeView').classList.remove('hidden');
+      } else if (page === 'orders') {
+        document.getElementById('ordersView').classList.remove('hidden');
+        renderCustomerOrders();
+      } else if (page === 'admin') {
+        document.getElementById('adminView').classList.remove('hidden');
+        renderAdminDashboard();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHeaderBadges() {
+      const totalCartQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartBadge').textContent = totalCartQty;
+      document.getElementById('wishlistBadge').textContent = wishlist.length;
+    }
+
+    // ==================== RENDER CATEGORIES & CATALOG ====================
+    function renderCategoryCards() {
+      const grid = document.getElementById('categoryCardsGrid');
+      grid.innerHTML = CATEGORIES_META.map(cat => `
+        <button onclick="quickFilterCategory('${cat.name}')"
+          class="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-obsidian-950 text-left border border-zinc-200 hover:border-neon transition-all shadow-sm">
+          <img src="${cat.img}" onerror="this.src='https://placehold.co/400x300/121215/B6FF00?text=${encodeURIComponent(cat.name)}'"
+            alt="${cat.name}" class="w-full h-full object-cover opacity-75 group-hover:scale-110 transition-transform duration-500"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/30 to-transparent p-3.5 flex flex-col justify-end">
+            <span class="font-display font-bold text-white text-xs sm:text-sm group-hover:text-neon transition-colors">${cat.name}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function renderSizeFilterButtons() {
+      const container = document.getElementById('filterSizeButtons');
+      container.innerHTML = ALL_SIZES.map(sz => {
+        const active = selectedFilterSize === sz;
+        return `
+          <button type="button" onclick="toggleSizeFilter(${sz})"
+            class="py-2 rounded-xl text-xs font-extrabold border transition-all ${
+              active ? 'bg-obsidian-950 text-neon border-obsidian-950' : 'bg-zinc-50 text-obsidian-950 border-zinc-200 hover:border-obsidian-950'
+            }">${sz}</button>
+        `;
+      }).join('');
+    }
+
+    function toggleSizeFilter(sz) {
+      selectedFilterSize = selectedFilterSize === sz ? null : sz;
+      renderSizeFilterButtons();
+      renderCatalog();
+    }
+
+    function quickFilterCategory(catName) {
+      switchPage('store');
+      document.getElementById('filterCategory').value = catName;
+      renderCatalog();
+      document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleGlobalSearch(val) {
+      searchKeyword = val.trim().toLowerCase();
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('filterCategory').value = 'ALL';
+      document.getElementById('filterColor').value = 'ALL';
+      document.getElementById('filterMaxPrice').value = 2500000;
+      document.getElementById('filterMaxPriceLabel').textContent = formatRupiah(2500000);
+      selectedFilterSize = null;
+      searchKeyword = '';
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      renderSizeFilterButtons();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const cat = document.getElementById('filterCategory').value;
+      const color = document.getElementById('filterColor').value;
+      const maxPrice = Number(document.getElementById('filterMaxPrice').value);
+      const sortBy = document.getElementById('sortSelect').value;
+
+      let list = products.filter(p => {
+        const effPrice = getEffectivePrice(p);
+        const matchCat = cat === 'ALL' || p.category === cat;
+        const matchColor = color === 'ALL' || p.color === color;
+        const matchPrice = effPrice <= maxPrice;
+        const matchSize = !selectedFilterSize || ((p.stockBySize[selectedFilterSize] || 0) > 0);
+        const matchSearch = !searchKeyword ||
+          p.name.toLowerCase().includes(searchKeyword) ||
+          p.brand.toLowerCase().includes(searchKeyword) ||
+          p.category.toLowerCase().includes(searchKeyword);
+
+        return matchCat && matchColor && matchPrice && matchSize && matchSearch;
+      });
+
+      if (sortBy === 'price-asc') list.sort((a, b) => getEffectivePrice(a) - getEffectivePrice(b));
+      if (sortBy === 'price-desc') list.sort((a, b) => getEffectivePrice(b) - getEffectivePrice(a));
+      if (sortBy === 'newest') list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+      if (sortBy === 'bestseller') list.sort((a, b) => (b.isBestSeller ? 1 : 0) - (a.isBestSeller ? 1 : 0));
+
+      document.getElementById('catalogResultCount').textContent = list.length;
+      const grid = document.getElementById('productsGrid');
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-12 text-center border border-zinc-200 text-sm text-zinc-500">Tidak ada sepatu yang sesuai dengan filter pencarian Anda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const effPrice = getEffectivePrice(p);
+        const hasDiscount = p.discountPrice && p.discountPrice > 0 && p.discountPrice < p.price;
+        const totalStock = getTotalStock(p);
+        const isWished = wishlist.includes(p.id);
+
+        return `
+          <div class="bg-white rounded-3xl overflow-hidden border border-zinc-200/90 hover:border-obsidian-950 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
+            <div>
+              <!-- Image Box -->
+              <div class="relative aspect-[4/3] bg-zinc-100 overflow-hidden cursor-pointer" onclick="openProductDetailModal('${p.id}')">
+                <img src="${p.images[0]}" onerror="this.src='https://placehold.co/600x450/121215/B6FF00?text=FOOTLAB'"
+                  alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                  ${hasDiscount ? `<span class="px-2.5 py-1 rounded-lg bg-neon text-obsidian-950 font-display font-extrabold text-[10px] uppercase">SALE</span>` : ''}
+                  ${p.isNew ? `<span class="px-2.5 py-1 rounded-lg bg-obsidian-950 text-white font-display font-bold text-[10px] uppercase">NEW</span>` : ''}
+                </div>
+                <button onclick="event.stopPropagation(); toggleWishlist('${p.id}')" title="Simpan ke Wishlist"
+                  class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow text-obsidian-950">
+                  <svg class="w-4 h-4 ${isWished ? 'fill-red-500 text-red-500' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                </button>
+              </div>
+
+              <!-- Info -->
+              <div class="p-5">
+                <div class="flex items-center justify-between text-[11px] font-bold text-zinc-400 uppercase">
+                  <span>${p.category} • ${p.color}</span>
+                  <span>Stok: ${totalStock}</span>
+                </div>
+                <h3 onclick="openProductDetailModal('${p.id}')" class="font-display font-extrabold text-base text-obsidian-950 mt-1 cursor-pointer hover:underline line-clamp-1">${p.name}</h3>
+                <p class="text-xs text-zinc-500 mt-1 line-clamp-2">${p.desc}</p>
+
+                <div class="mt-3 flex items-baseline gap-2">
+                  <span class="font-display font-extrabold text-lg text-obsidian-950">${formatRupiah(effPrice)}</span>
+                  ${hasDiscount ? `<span class="text-xs text-zinc-400 line-through">${formatRupiah(p.price)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 grid grid-cols-2 gap-2">
+              <button onclick="openProductDetailModal('${p.id}')"
+                class="py-2.5 px-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-obsidian-950 font-bold text-xs transition-colors">
+                Lihat Detail
+              </button>
+              <button onclick="openProductDetailModal('${p.id}')"
+                class="py-2.5 px-3 rounded-xl bg-obsidian-950 hover:bg-neon text-white hover:text-obsidian-950 font-display font-bold text-xs transition-colors">
+                Pilih Ukuran
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderActiveVouchers() {
+      const box = document.getElementById('activeVouchersDisplay');
+      box.innerHTML = vouchers.map(v => `
+        <button onclick="copyVoucherCode('${v.code}')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-dashed border-neon text-left transition-all">
+          <span class="font-mono font-extrabold text-neon text-sm block">${v.code}</span>
+          <span class="text-[11px] text-white/75">Diskon ${v.percent}% • Klik salin</span>
+        </button>
+      `).join('');
+    }
+
+    function copyVoucherCode(code) {
+      document.getElementById('voucherInput').value = code;
+      showToast(`Kode voucher ${code} disalin! Gunakan di keranjang.`);
+    }
+
+    // ==================== DETAIL PRODUK MODAL ====================
+    function openProductDetailModal(prodId) {
+      const prod = products.find(p => p.id === prodId);
+      if (!prod) return;
+
+      activeDetailProduct = prod;
+      activeDetailSize = null;
+      activeDetailQty = 1;
+
+      const effPrice = getEffectivePrice(prod);
+      const hasDiscount = prod.discountPrice && prod.discountPrice > 0 && prod.discountPrice < prod.price;
+
+      document.getElementById('detailCategoryTag').textContent = prod.category;
+      document.getElementById('detailBrand').textContent = prod.brand;
+      document.getElementById('detailName').textContent = prod.name;
+      document.getElementById('detailPrice').textContent = formatRupiah(effPrice);
+
+      const origEl = document.getElementById('detailOriginalPrice');
+      if (hasDiscount) {
+        origEl.textContent = formatRupiah(prod.price);
+        origEl.classList.remove('hidden');
+      } else {
+        origEl.classList.add('hidden');
+      }
+
+      document.getElementById('detailDesc').textContent = prod.desc;
+      document.getElementById('detailColorText').textContent = prod.color;
+      document.getElementById('detailQtyValue').textContent = '1';
+      document.getElementById('detailStockInfo').textContent = 'Silakan pilih ukuran untuk melihat ketersediaan stok.';
+
+      // Gallery
+      document.getElementById('detailMainImg').src = prod.images[0];
+      const thumbs = document.getElementById('detailThumbnails');
+      thumbs.innerHTML = prod.images.map((imgUrl, i) => `
+        <button type="button" onclick="document.getElementById('detailMainImg').src='${imgUrl}'"
+          class="rounded-xl overflow-hidden aspect-square border-2 ${i === 0 ? 'border-obsidian-950' : 'border-zinc-200'} hover:border-neon">
+          <img src="${imgUrl}" class="w-full h-full object-cover"/>
+        </button>
+      `).join('');
+
+      // Size buttons
+      const sizesGrid = document.getElementById('detailSizesGrid');
+      sizesGrid.innerHTML = ALL_SIZES.map(sz => {
+        const stock = prod.stockBySize[sz] || 0;
+        const disabled = stock <= 0;
+        return `
+          <button type="button" id="sizeBtn_${sz}" ${disabled ? 'disabled' : ''} onclick="selectDetailSize(${sz})"
+            class="detail-size-btn py-2.5 rounded-xl text-xs font-extrabold border transition-all ${
+              disabled
+                ? 'bg-zinc-100 text-zinc-300 border-zinc-200 cursor-not-allowed line-through'
+                : 'bg-white text-obsidian-950 border-zinc-300 hover:border-obsidian-950'
+            }">
+            ${sz}
+          </button>
+        `;
+      }).join('');
+
+      // Reviews
+      const revList = document.getElementById('detailReviewsList');
+      revList.innerHTML = (prod.reviews || []).map(r => `
+        <div class="p-3 rounded-xl bg-white border border-zinc-200">
+          <div class="flex justify-between font-bold text-obsidian-950">
+            <span>${r.user}</span>
+            <span class="text-amber-500">${'★'.repeat(r.rating)}</span>
+          </div>
+          <p class="text-zinc-600 mt-1">${r.comment}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('productDetailModal').classList.remove('hidden');
+      document.getElementById('productDetailModal').classList.add('flex');
+    }
+
+    function closeProductDetailModal() {
+      document.getElementById('productDetailModal').classList.add('hidden');
+      document.getElementById('productDetailModal').classList.remove('flex');
+    }
+
+    function selectDetailSize(sz) {
+      activeDetailSize = sz;
+      const stock = activeDetailProduct.stockBySize[sz] || 0;
+      document.querySelectorAll('.detail-size-btn').forEach(btn => {
+        btn.classList.remove('bg-obsidian-950', 'text-neon', 'border-obsidian-950');
+      });
+      const chosenBtn = document.getElementById(`sizeBtn_${sz}`);
+      if (chosenBtn) chosenBtn.classList.add('bg-obsidian-950', 'text-neon', 'border-obsidian-950');
+
+      document.getElementById('detailStockInfo').innerHTML = `Stok ukuran <strong>${sz}</strong> tersedia: <strong class="text-emerald-600">${stock} pasang</strong>`;
+      if (activeDetailQty > stock) {
+        activeDetailQty = stock;
+        document.getElementById('detailQtyValue').textContent = activeDetailQty;
+      }
+    }
+
+    function changeDetailQty(delta) {
+      if (!activeDetailProduct) return;
+      const maxStock = activeDetailSize ? (activeDetailProduct.stockBySize[activeDetailSize] || 1) : 10;
+      activeDetailQty = Math.min(maxStock, Math.max(1, activeDetailQty + delta));
+      document.getElementById('detailQtyValue').textContent = activeDetailQty;
+    }
+
+    function addDetailProductToCart(buyNow = false) {
+      if (!activeDetailSize) {
+        showToast('Silakan pilih ukuran sepatu terlebih dahulu!', true);
+        return;
+      }
+
+      const maxStock = activeDetailProduct.stockBySize[activeDetailSize] || 0;
+      const existingIdx = cart.findIndex(item => item.productId === activeDetailProduct.id && item.size === activeDetailSize);
+      const currentInCart = existingIdx > -1 ? cart[existingIdx].qty : 0;
+
+      if (currentInCart + activeDetailQty > maxStock) {
+        showToast(`Stok ukuran ${activeDetailSize} hanya tersisa ${maxStock} pasang.`, true);
+        return;
+      }
+
+      if (existingIdx > -1) {
+        cart[existingIdx].qty += activeDetailQty;
+      } else {
+        cart.push({
+          productId: activeDetailProduct.id,
+          name: activeDetailProduct.name,
+          image: activeDetailProduct.images[0],
+          color: activeDetailProduct.color,
+          size: activeDetailSize,
+          price: getEffectivePrice(activeDetailProduct),
+          qty: activeDetailQty
+        });
+      }
+
+      saveCart();
+      closeProductDetailModal();
+      showToast(`${activeDetailProduct.name} (Size ${activeDetailSize}) masuk keranjang!`);
+
+      if (buyNow) {
+        openCartDrawer();
+      }
+    }
+
+    // ==================== WISHLIST ====================
+    function toggleWishlist(prodId) {
+      const idx = wishlist.indexOf(prodId);
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        showToast('Dihapus dari Wishlist');
+      } else {
+        wishlist.push(prodId);
+        showToast('Disimpan ke Wishlist favorit!');
+      }
+      saveWishlist();
+      renderCatalog();
+    }
+
+    function openWishlistDrawer() {
+      const box = document.getElementById('wishlistItemsContainer');
+      const items = products.filter(p => wishlist.includes(p.id));
+      if (items.length === 0) {
+        box.innerHTML = `<p class="text-xs text-zinc-500 text-center py-10">Belum ada sepatu favorit di wishlist Anda.</p>`;
+      } else {
+        box.innerHTML = items.map(p => `
+          <div class="p-3 rounded-2xl bg-zinc-50 border border-zinc-200 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="${p.images[0]}" class="w-14 h-14 rounded-xl object-cover"/>
+              <div>
+                <p class="font-bold text-xs text-obsidian-950">${p.name}</p>
+                <p class="text-xs font-extrabold text-zinc-700 mt-0.5">${formatRupiah(getEffectivePrice(p))}</p>
+              </div>
+            </div>
+            <button onclick="closeWishlistDrawer(); openProductDetailModal('${p.id}')" class="px-3 py-2 rounded-xl bg-obsidian-950 text-neon text-[11px] font-bold">Pilih</button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('wishlistDrawer').classList.remove('hidden');
+      document.getElementById('wishlistDrawer').classList.add('flex');
+    }
+
+    function closeWishlistDrawer() {
+      document.getElementById('wishlistDrawer').classList.add('hidden');
+      document.getElementById('wishlistDrawer').classList.remove('flex');
+    }
+
+    // ==================== KERANJANG BELANJA & VOUCHER ====================
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById('cartDrawer').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.add('flex');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawer').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.remove('flex');
+    }
+
+    function applyVoucherCode() {
+      const code = document.getElementById('voucherInput').value.trim().toUpperCase();
+      const found = vouchers.find(v => v.code === code);
+      if (!found) {
+        appliedVoucher = null;
+        showToast('Kode voucher tidak valid atau sudah kedaluwarsa.', true);
+      } else {
+        appliedVoucher = found;
+        showToast(`Voucher ${found.code} (-${found.percent}%) berhasil diterapkan!`);
+      }
+      renderCartDrawer();
+    }
+
+    function calculateCartTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const discount = appliedVoucher ? Math.round(subtotal * (appliedVoucher.percent / 100)) : 0;
+      const shipping = subtotal > 0 ? 20000 : 0;
+      const total = Math.max(0, subtotal - discount + shipping);
+      return { subtotal, discount, shipping, total };
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <p class="font-display font-bold text-base text-obsidian-950">Keranjang Anda Masih Kosong</p>
+            <p class="text-xs text-zinc-500 mt-1">Pilih sepatu favorit Anda di katalog FOOTLAB.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200 flex gap-3 items-center">
+            <img src="${item.image}" class="w-16 h-16 rounded-xl object-cover shrink-0"/>
+            <div class="flex-1 min-w-0">
+              <p class="font-bold text-xs text-obsidian-950 truncate">${item.name}</p>
+              <p class="text-[11px] text-zinc-500">Ukuran: <strong>${item.size}</strong> • Warna: ${item.color}</p>
+              <p class="font-display font-extrabold text-xs text-obsidian-950 mt-1">${formatRupiah(item.price)}</p>
+            </div>
+            <div class="flex flex-col items-end gap-1.5">
+              <button onclick="removeCartItem(${idx})" class="text-[11px] text-red-600 font-bold hover:underline">Hapus</button>
+              <div class="flex items-center border border-zinc-300 rounded-lg bg-white">
+                <button onclick="updateCartItemQty(${idx}, -1)" class="px-2 py-0.5 text-xs font-bold">-</button>
+                <span class="px-2 text-xs font-extrabold">${item.qty}</span>
+                <button onclick="updateCartItemQty(${idx}, 1)" class="px-2 py-0.5 text-xs font-bold">+</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const totals = calculateCartTotals();
+      document.getElementById('cartSubtotal').textContent = formatRupiah(totals.subtotal);
+      document.getElementById('cartDiscount').textContent = '- ' + formatRupiah(totals.discount);
+      document.getElementById('cartShipping').textContent = formatRupiah(totals.shipping);
+      document.getElementById('cartTotal').textContent = formatRupiah(totals.total);
+    }
+
+    function updateCartItemQty(index, delta) {
+      const item = cart[index];
+      if (!item) return;
+      const prod = products.find(p => p.id === item.productId);
+      const maxStock = prod ? (prod.stockBySize[item.size] || 10) : 10;
+
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(index, 1);
+      } else if (nextQty > maxStock) {
+        showToast(`Maksimal stok ukuran ${item.size} adalah ${maxStock}`, true);
+        return;
+      } else {
+        item.qty = nextQty;
+      }
+      saveCart();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveCart();
+      renderCartDrawer();
+    }
+
+    // ==================== CHECKOUT & PAYMENT GATEWAY ====================
+    function openCheckoutModal() {
+      if (cart.length === 0) {
+        showToast('Keranjang belanja masih kosong!', true);
+        return;
+      }
+      closeCartDrawer();
+      const totals = calculateCartTotals();
+      document.getElementById('chkShippingText').textContent = formatRupiah(totals.shipping);
+      document.getElementById('chkTotalText').textContent = formatRupiah(totals.total);
+      document.getElementById('checkoutItemsMini').innerHTML = cart.map(i => `
+        <div class="flex justify-between">
+          <span>${i.name} (EU ${i.size}) x${i.qty}</span>
+          <span class="font-bold text-obsidian-950">${formatRupiah(i.price * i.qty)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('checkoutModal').classList.remove('hidden');
+      document.getElementById('checkoutModal').classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+      document.getElementById('checkoutModal').classList.remove('flex');
+    }
+
+    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const totals = calculateCartTotals();
+      const payMethod = document.querySelector('input[name="payMethod"]:checked').value;
+      const orderNumber = 'FL-2026' + Math.floor(1000 + Math.random() * 9000);
+
+      // Kurangi stok sepatu
+      cart.forEach(cItem => {
+        const pIdx = products.findIndex(p => p.id === cItem.productId);
+        if (pIdx > -1 && products[pIdx].stockBySize[cItem.size] !== undefined) {
+          products[pIdx].stockBySize[cItem.size] = Math.max(0, products[pIdx].stockBySize[cItem.size] - cItem.qty);
+        }
+      });
+      saveProducts();
+
+      const newOrder = {
+        orderId: orderNumber,
+        date: new Date().toLocaleString('id-ID'),
+        customerName: document.getElementById('chkName').value.trim(),
+        customerWa: document.getElementById('chkWa').value.trim(),
+        customerEmail: document.getElementById('chkEmail').value.trim(),
+        address: `${document.getElementById('chkAddress').value.trim()}, Kec. ${document.getElementById('chkDistrict').value.trim()}, ${document.getElementById('chkCity').value.trim()}, ${document.getElementById('chkProvince').value.trim()} ${document.getElementById('chkPostal').value.trim()}`,
+        notes: document.getElementById('chkNotes').value.trim(),
+        items: [...cart],
+        subtotal: totals.subtotal,
+        discount: totals.discount,
+        shipping: totals.shipping,
+        total: totals.total,
+        paymentMethod: payMethod,
+        status: 'Menunggu Pembayaran'
+      };
+
+      orders.unshift(newOrder);
+      saveOrders();
+
+      // Kosongkan keranjang
+      cart = [];
+      appliedVoucher = null;
+      saveCart();
+      renderCatalog();
+      closeCheckoutModal();
+
+      // Buka Payment Gateway Sandbox
+      pendingOrderForPayment = newOrder;
+      document.getElementById('pgOrderId').textContent = newOrder.orderId;
+      document.getElementById('pgAmountText').textContent = formatRupiah(newOrder.total);
+      document.getElementById('pgMethodText').textContent = newOrder.paymentMethod;
+      document.getElementById('paymentGatewayModal').classList.remove('hidden');
+      document.getElementById('paymentGatewayModal').classList.add('flex');
+    });
+
+    function simulatePaymentWebhook(resultType) {
+      if (!pendingOrderForPayment) return;
+      const idx = orders.findIndex(o => o.orderId === pendingOrderForPayment.orderId);
+      if (idx > -1) {
+        if (resultType === 'PAID') {
+          orders[idx].status = 'Pembayaran Berhasil';
+          showToast(`Pembayaran ${orders[idx].orderId} terverifikasi!`);
+        } else if (resultType === 'FAILED') {
+          orders[idx].status = 'Pesanan Dibatalkan';
+          showToast(`Pembayaran dibatalkan.`, true);
+        } else {
+          orders[idx].status = 'Menunggu Pembayaran';
+          showToast(`Pesanan tersimpan dengan status Menunggu Pembayaran.`);
+        }
+        saveOrders();
+      }
+      document.getElementById('paymentGatewayModal').classList.add('hidden');
+      document.getElementById('paymentGatewayModal').classList.remove('flex');
+      switchPage('orders');
+    }
+
+    // ==================== RIWAYAT PESANAN PELANGGAN ====================
+    function renderCustomerOrders() {
+      const box = document.getElementById('customerOrdersList');
+      const query = (document.getElementById('orderSearchInput').value || '').toLowerCase();
+      const filtered = orders.filter(o => o.orderId.toLowerCase().includes(query) || o.customerName.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<div class="bg-white p-10 rounded-3xl border border-zinc-200 text-center text-xs text-zinc-500">Belum ada riwayat pesanan. Mulai belanja di katalog FOOTLAB!</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(o => {
+        const badgeStyle =
+          o.status === 'Pembayaran Berhasil' || o.status === 'Pesanan Selesai' ? 'bg-emerald-100 text-emerald-800' :
+          o.status === 'Pesanan Dibatalkan' ? 'bg-red-100 text-red-700' :
+          'bg-amber-100 text-amber-800';
+
+        const waConfirmUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(`Halo Admin FOOTLAB,\nSaya ingin konfirmasi pesanan:\n• No. Pesanan: ${o.orderId}\n• Nama: ${o.customerName}\n• Total: ${formatRupiah(o.total)}\n• Status: ${o.status}`)}`;
+
+        return `
+          <div class="bg-white rounded-3xl p-6 border border-zinc-200 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-100">
+              <div>
+                <span class="font-mono font-extrabold text-base text-obsidian-950">${o.orderId}</span>
+                <span class="text-xs text-zinc-400 ml-2">${o.date}</span>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold self-start ${badgeStyle}">${o.status}</span>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              ${o.items.map(i => `
+                <div class="flex justify-between items-center">
+                  <span><strong>${i.name}</strong> (Ukuran ${i.size}, ${i.color}) x${i.qty}</span>
+                  <span class="font-bold">${formatRupiah(i.price * i.qty)}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="pt-3 border-t border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div>
+                <span class="text-zinc-500">Metode: <strong>${o.paymentMethod}</strong></span>
+                <p class="font-display font-extrabold text-base text-obsidian-950 mt-0.5">Total: ${formatRupiah(o.total)}</p>
+              </div>
+              <a href="${waConfirmUrl}" target="_blank" class="px-4 py-2.5 rounded-xl bg-[#25D366] text-white font-bold text-xs self-start">
+                Konfirmasi via WhatsApp
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== SIZE GUIDE & ADMIN AUTH ====================
+    function openSizeGuideModal() {
+      document.getElementById('sizeGuideModal').classList.remove('hidden');
+      document.getElementById('sizeGuideModal').classList.add('flex');
+    }
+    function closeSizeGuideModal() {
+      document.getElementById('sizeGuideModal').classList.add('hidden');
+      document.getElementById('sizeGuideModal').classList.remove('flex');
+    }
+
+    function handleAdminNavClick() {
+      if (isAdminLoggedIn) {
+        switchPage('admin');
+      } else {
+        document.getElementById('adminLoginModal').classList.remove('hidden');
+        document.getElementById('adminLoginModal').classList.add('flex');
+      }
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal').classList.add('hidden');
+      document.getElementById('adminLoginModal').classList.remove('flex');
+    }
+
+    document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const u = document.getElementById('admUser').value.trim();
+      const p = document.getElementById('admPass').value.trim();
+      if (u === 'admin' && p === 'footlab2026') {
+        isAdminLoggedIn = true;
+        closeAdminLoginModal();
+        switchPage('admin');
+        showToast('Selamat datang di Admin Dashboard FOOTLAB!');
+      } else {
+        showToast('Username atau password admin salah!', true);
+      }
+    });
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      switchPage('store');
+      showToast('Anda telah keluar dari sesi Admin.');
+    }
+
+    // ==================== ADMIN DASHBOARD FUNCTIONS ====================
+    function switchAdminTab(tab) {
+      document.getElementById('adminTabProducts').classList.add('hidden');
+      document.getElementById('adminTabOrders').classList.add('hidden');
+      document.getElementById('adminTabMarketing').classList.add('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(b => {
+        b.classList.remove('bg-obsidian-950', 'text-neon');
+        b.classList.add('bg-zinc-100', 'text-obsidian-950');
+      });
+
+      if (tab === 'products') {
+        document.getElementById('adminTabProducts').classList.remove('hidden');
+        document.getElementById('tabBtnProducts').classList.add('bg-obsidian-950', 'text-neon');
+      } else if (tab === 'orders') {
+        document.getElementById('adminTabOrders').classList.remove('hidden');
+        document.getElementById('tabBtnOrders').classList.add('bg-obsidian-950', 'text-neon');
+      } else {
+        document.getElementById('adminTabMarketing').classList.remove('hidden');
+        document.getElementById('tabBtnMarketing').classList.add('bg-obsidian-950', 'text-neon');
+      }
+    }
+
+    function renderAdminDashboard() {
+      document.getElementById('admStatProducts').textContent = products.length;
+      document.getElementById('admStatOrders').textContent = orders.length;
+      document.getElementById('admStatUnpaid').textContent = orders.filter(o => o.status === 'Menunggu Pembayaran').length;
+
+      const paidRevenue = orders
+        .filter(o => o.status !== 'Menunggu Pembayaran' && o.status !== 'Pesanan Dibatalkan')
+        .reduce((sum, o) => sum + Number(o.total || 0), 0);
+      document.getElementById('admStatRevenue').textContent = formatRupiah(paidRevenue);
+
+      const best = products.find(p => p.isBestSeller) || products[0];
+      document.getElementById('admStatBestSeller').textContent = best ? best.name : '-';
+
+      // Render tabel produk admin
+      document.getElementById('adminProductsTable').innerHTML = products.map(p => `
+        <tr>
+          <td class="py-3.5 px-5 flex items-center gap-3">
+            <img src="${p.images[0]}" class="w-12 h-12 rounded-xl object-cover"/>
+            <div>
+              <p class="font-bold text-obsidian-950">${p.name}</p>
+              <p class="text-[11px] text-zinc-400">${p.brand}</p>
+            </div>
+          </td>
+          <td class="py-3.5 px-5">${p.category} • <strong>${p.color}</strong></td>
+          <td class="py-3.5 px-5">
+            <span class="font-extrabold text-obsidian-950">${formatRupiah(getEffectivePrice(p))}</span>
+            ${p.discountPrice ? `<span class="block text-[10px] text-zinc-400 line-through">${formatRupiah(p.price)}</span>` : ''}
+          </td>
+          <td class="py-3.5 px-5 font-bold">${getTotalStock(p)} pasang</td>
+          <td class="py-3.5 px-5 text-right space-x-1.5">
+            <button onclick="openProductFormModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 font-bold">Edit</button>
+            <button onclick="deleteAdminProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Render tabel pesanan admin
+      document.getElementById('adminOrdersTable').innerHTML = orders.length === 0
+        ? `<tr><td colspan="5" class="py-8 text-center text-zinc-400">Belum ada pesanan masuk.</td></tr>`
+        : orders.map(o => `
+          <tr>
+            <td class="py-3.5 px-5 font-mono font-extrabold">${o.orderId}<span class="block font-sans font-normal text-[10px] text-zinc-400">${o.date}</span></td>
+            <td class="py-3.5 px-5"><strong>${o.customerName}</strong> (${o.customerWa})<span class="block text-[11px] text-zinc-500 max-w-xs truncate">${o.address}</span></td>
+            <td class="py-3.5 px-5">${o.items.map(i => `${i.name} (${i.size}) x${i.qty}`).join(', ')}</td>
+            <td class="py-3.5 px-5 font-extrabold">${formatRupiah(o.total)}<span class="block font-normal text-[10px] text-zinc-500">${o.paymentMethod}</span></td>
+            <td class="py-3.5 px-5">
+              <select onchange="updateOrderStatusAdmin('${o.orderId}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-zinc-50 border border-zinc-300 font-bold text-xs">
+                <option value="Menunggu Pembayaran" ${o.status === 'Menunggu Pembayaran' ? 'selected' : ''}>Menunggu Pembayaran</option>
+                <option value="Pembayaran Berhasil" ${o.status === 'Pembayaran Berhasil' ? 'selected' : ''}>Pembayaran Berhasil</option>
+                <option value="Pesanan Diproses" ${o.status === 'Pesanan Diproses' ? 'selected' : ''}>Pesanan Diproses</option>
+                <option value="Pesanan Dikirim" ${o.status === 'Pesanan Dikirim' ? 'selected' : ''}>Pesanan Dikirim</option>
+                <option value="Pesanan Selesai" ${o.status === 'Pesanan Selesai' ? 'selected' : ''}>Pesanan Selesai</option>
+                <option value="Pesanan Dibatalkan" ${o.status === 'Pesanan Dibatalkan' ? 'selected' : ''}>Pesanan Dibatalkan</option>
+              </select>
+            </td>
+          </tr>
+        `).join('');
+
+      // Render voucher list admin
+      document.getElementById('adminVoucherList').innerHTML = vouchers.map((v, i) => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs">
+          <span><strong class="font-mono">${v.code}</strong> — Diskon ${v.percent}%</span>
+          <button onclick="deleteVoucher(${i})" class="text-red-600 font-bold">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    function updateOrderStatusAdmin(orderId, newStatus) {
+      const idx = orders.findIndex(o => o.orderId === orderId);
+      if (idx > -1) {
+        orders[idx].status = newStatus;
+        saveOrders();
+        renderAdminDashboard();
+        showToast(`Status pesanan ${orderId} diubah menjadi ${newStatus}`);
+      }
+    }
+
+    function openProductFormModal(prodId = null) {
+      document.getElementById('adminProductForm').reset();
+      document.getElementById('editProdId').value = prodId || '';
+      if (prodId) {
+        const p = products.find(item => item.id === prodId);
+        if (p) {
+          document.getElementById('prodFormModalTitle').textContent = 'Edit Produk Sepatu';
+          document.getElementById('prodName').value = p.name;
+          document.getElementById('prodBrand').value = p.brand;
+          document.getElementById('prodCategory').value = p.category;
+          document.getElementById('prodColor').value = p.color;
+          document.getElementById('prodPrice').value = p.price;
+          document.getElementById('prodDiscountPrice').value = p.discountPrice || '';
+          document.getElementById('prodImageUrl').value = p.images[0];
+          document.getElementById('prodStockPerSize').value = p.stockBySize[40] || 5;
+          document.getElementById('prodDesc').value = p.desc;
+        }
+      } else {
+        document.getElementById('prodFormModalTitle').textContent = 'Tambah Produk Sepatu';
+      }
+      document.getElementById('productFormModal').classList.remove('hidden');
+      document.getElementById('productFormModal').classList.add('flex');
+    }
+
+    function closeProductFormModal() {
+      document.getElementById('productFormModal').classList.add('hidden');
+      document.getElementById('productFormModal').classList.remove('flex');
+    }
+
+    function handleAdminImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('prodImageUrl').value = e.target.result;
+        showToast('Foto sepatu berhasil dimuat!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById('adminProductForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editProdId').value;
+      const stockVal = Number(document.getElementById('prodStockPerSize').value) || 0;
+      const stockMap = {};
+      ALL_SIZES.forEach(s => stockMap[s] = stockVal);
+
+      const imgUrl = document.getElementById('prodImageUrl').value.trim() || 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85';
+
+      const payload = {
+        id: editId || ('FL-SHOE-' + Math.floor(100 + Math.random() * 900)),
+        name: document.getElementById('prodName').value.trim(),
+        brand: document.getElementById('prodBrand').value.trim(),
+        category: document.getElementById('prodCategory').value,
+        color: document.getElementById('prodColor').value,
+        price: Number(document.getElementById('prodPrice').value),
+        discountPrice: Number(document.getElementById('prodDiscountPrice').value) || 0,
+        isNew: true,
+        isBestSeller: false,
+        desc: document.getElementById('prodDesc').value.trim(),
+        images: [imgUrl],
+        stockBySize: stockMap,
+        reviews: [{ user: 'Admin FOOTLAB', rating: 5, comment: 'Produk resmi FOOTLAB dengan garansi kualitas.' }]
+      };
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id === editId);
+        if (idx > -1) products[idx] = { ...products[idx], ...payload };
+      } else {
+        products.unshift(payload);
+      }
+
+      saveProducts();
+      closeProductFormModal();
+      renderAdminDashboard();
+      renderCatalog();
+      showToast('Data produk sepatu berhasil disimpan!');
+    });
+
+    function deleteAdminProduct(prodId) {
+      products = products.filter(p => p.id !== prodId);
+      saveProducts();
+      renderAdminDashboard();
+      renderCatalog();
+      showToast('Produk dihapus dari katalog.');
+    }
+
+    document.getElementById('createVoucherForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const code = document.getElementById('newVoucherCode').value.trim().toUpperCase();
+      const percent = Number(document.getElementById('newVoucherPercent').value);
+      vouchers.push({ code, percent });
+      saveVouchers();
+      renderAdminDashboard();
+      renderActiveVouchers();
+      this.reset();
+      showToast(`Voucher ${code} berhasil dibuat!`);
+    });
+
+    function deleteVoucher(idx) {
+      vouchers.splice(idx, 1);
+      saveVouchers();
+      renderAdminDashboard();
+      renderActiveVouchers();
+    }
+
+    document.getElementById('updateBannerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('heroPromoTitle').textContent = document.getElementById('bannerTitleInput').value;
+      document.getElementById('heroPromoSubtitle').textContent = document.getElementById('bannerSubtitleInput').value;
+      document.getElementById('heroBannerImage').src = document.getElementById('bannerImageInput').value;
+      showToast('Banner promosi beranda berhasil diperbarui!');
+    });
+
+    // ==================== INITIALIZATION ====================
+    loadAllState();
+    updateHeaderBadges();
+    renderCategoryCards();
+    renderSizeFilterButtons();
+    renderCatalog();
+    renderActiveVouchers();
+  </script>
+</body>
+</html>
