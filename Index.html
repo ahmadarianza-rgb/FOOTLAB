@@ -1320,5 +1320,16 @@
             lucide.createIcons();
         });
     </script>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker
+                    .register("/sw.js")
+                    .catch((err) => console.error("Service Worker gagal terdaftar:", err));
+            });
+        }
+    </script>
 </body>
 </html>
